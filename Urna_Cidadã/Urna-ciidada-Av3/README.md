@@ -3,10 +3,10 @@
 ## 1. Equipe
 
 **Integrantes:**
-- [Nome do integrante 1]
-- [Nome do integrante 2]
-- [Nome do integrante 3]
-- [Nome do integrante 4]
+- [Aquiles Maciel Amaral]
+- [Carlos Vinicius Dias Souza]
+- [Lara Cibele Rodrigues de Jesus]
+- [Ruan Alberto Santana Cirqueira]
 
 **Instituição:** UNIJORGE  
 **Disciplina:** Programação Orientada a Objetos (POO)  
