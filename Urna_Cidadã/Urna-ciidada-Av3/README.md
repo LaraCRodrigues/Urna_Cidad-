@@ -113,10 +113,10 @@ A comunicação é realizada por meio da API REST do Firestore, diretamente pela
 5. Preencha as configurações:
 
 ```properties
-firebase.projectId=SEU_ID_DO_PROJETO
-firebase.apiKey=SUA_CHAVE_API
+firebase.projectId=urnacidada-ae62c
+firebase.apiKey=AIzaSyBb-y9gnm1s6v9ACj5zVl8FZGboAQyos1E
 
-mesario.senha=SUA_SENHA
+mesario.senha=1234
 mesario.exigirLiberacao=true
 
 ui.telaCheia=false
