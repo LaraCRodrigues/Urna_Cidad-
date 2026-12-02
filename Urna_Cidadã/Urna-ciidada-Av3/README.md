@@ -1,62 +1,224 @@
-# Urna Cidadã (versão simplificada)
+# Urna Cidadã — Simulador de Urna Eletrônica
 
-Simulador educativo da urna eletrônica em Java + Swing + Firebase, para a oficina de extensão da disciplina de
-Programação Orientada a Objetos (UNIJORGE). Candidatos e partidos são **fictícios**.
+## 1. Equipe
 
-Para estudar e apresentar: veja `docs/guia-de-estudo.md`. Diagramas e modelo de dados: `docs/modelagem.md`.
+**Integrantes:**
+- [Nome do integrante 1]
+- [Nome do integrante 2]
+- [Nome do integrante 3]
+- [Nome do integrante 4]
 
-## Funcionalidades
-- Votação em vereador (5 dígitos) e prefeito (2 dígitos), com BRANCO, CORRIGE, CONFIRMA e voto nulo.
-- Mesário: libera o voto (F2) e vê apuração e resultados do questionário, tudo com senha.
-- Instruções na tela de espera e dica contra desinformação ao final de cada voto.
-- Questionário anônimo antes e depois da oficina, com média e variação.
-- Salva em arquivo local e no Firebase; sem internet, reenvia depois sem duplicar.
-- Tela cheia (F11) para a oficina.
+**Instituição:** UNIJORGE  
+**Disciplina:** Programação Orientada a Objetos (POO)  
+**Projeto:** Oficina de Extensão — Urna Cidadã
 
-## Estrutura
+---
+
+## 2. Sobre o Projeto
+
+A **Urna Cidadã** é um simulador educativo de urna eletrônica desenvolvido em Java, utilizando a biblioteca Swing para construção da interface gráfica e Firebase Cloud Firestore para armazenamento e sincronização dos dados.
+
+O projeto foi desenvolvido como parte da oficina de extensão da disciplina de Programação Orientada a Objetos da UNIJORGE, com o objetivo de proporcionar uma experiência interativa sobre o processo de votação, cidadania e conscientização contra a desinformação.
+
+Todos os candidatos e partidos utilizados no sistema são fictícios. O projeto possui finalidade exclusivamente educativa.
+
+## 3. Tecnologias Utilizadas
+
+- **Java:** linguagem principal de desenvolvimento.
+- **Java Swing:** construção da interface gráfica.
+- **Maven:** gerenciamento do projeto e execução dos testes.
+- **JUnit 5:** testes automatizados.
+- **Firebase Cloud Firestore:** banco de dados em nuvem.
+- **API REST do Firestore:** comunicação entre a aplicação Java e o Firebase.
+- **Git/GitHub:** versionamento e organização do código.
+
+## 4. Funcionalidades
+
+### Sistema de votação
+- Votação para vereador, com números de 5 dígitos.
+- Votação para prefeito, com números de 2 dígitos.
+- Opções de voto em branco e voto nulo.
+- Funções CORRIGE e CONFIRMA.
+- Exibição das informações dos candidatos durante a votação.
+
+### Área do mesário
+- Liberação da votação utilizando a tecla F2.
+- Proteção por senha.
+- Acesso à apuração dos votos.
+- Consulta aos resultados dos questionários.
+
+### Conscientização e cidadania
+- Instruções exibidas na tela de espera.
+- Apresentação de dicas contra a desinformação ao final de cada votação.
+- Questionário anônimo aplicado antes e depois da oficina.
+- Cálculo da média e da variação das respostas para avaliação da atividade.
+
+### Armazenamento e sincronização
+- Armazenamento local dos votos em arquivo CSV.
+- Integração com Firebase Cloud Firestore.
+- Envio dos registros para o banco de dados em nuvem.
+- Sincronização posterior dos registros quando a conexão com a internet estiver indisponível.
+- Prevenção de duplicidade durante a sincronização.
+
+## 5. Estrutura do Projeto
+
+```text
+urna-cidada/
+│
+├── docs/
+│   ├── guia-de-estudo.md
+│   └── modelagem.md
+│
+├── src/
+│   ├── main/
+│   │   └── java/br/unijorge/urna/
+│   │       ├── Main.java
+│   │       ├── model/
+│   │       ├── persistencia/
+│   │       ├── service/
+│   │       └── ui/
+│   │
+│   └── test/
+│       └── java/
+│
+├── config.exemplo.properties
+├── config.properties
+├── dados-urna.csv
+├── pom.xml
+├── compilar.sh
+├── executar.sh
+└── README.md
 ```
-src/main/java/br/unijorge/urna/
-├── Main.java
-├── model/          Cargo, Candidato (abstrata), CandidatoProporcional, CandidatoMajoritario, TipoVoto, Voto
-├── persistencia/   Documento, ArquivoLocal, Firebase, Armazenamento
-├── service/        Catalogo, UrnaService, QuestionarioService, Dicas
-└── ui/             UrnaFrame, QuestionarioDialog
-src/test/java/      testes JUnit 5
+
+### Organização dos pacotes
+
+- **model:** classes responsáveis pela representação dos dados e entidades do sistema.
+- **persistencia:** armazenamento local, comunicação com Firebase e gerenciamento dos registros.
+- **service:** regras de negócio, processamento da votação, catálogo de candidatos e questionários.
+- **ui:** componentes gráficos e telas da aplicação.
+- **docs:** documentação técnica, modelagem e material de estudo.
+
+## 6. Integração com Firebase
+
+O sistema utiliza o **Firebase Cloud Firestore** como banco de dados em nuvem, permitindo armazenar os registros de votação e os questionários.
+
+A comunicação é realizada por meio da API REST do Firestore, diretamente pela aplicação Java, sem necessidade do Firebase Admin SDK.
+
+### Configuração
+
+1. Crie um projeto no [Firebase Console](https://console.firebase.google.com/).
+2. Crie um banco de dados Cloud Firestore.
+3. Obtenha o ID do projeto e a Web API Key nas configurações do Firebase.
+4. Na raiz do projeto, copie o arquivo `config.exemplo.properties` e renomeie a cópia para `config.properties`.
+5. Preencha as configurações:
+
+```properties
+firebase.projectId=SEU_ID_DO_PROJETO
+firebase.apiKey=SUA_CHAVE_API
+
+mesario.senha=SUA_SENHA
+mesario.exigirLiberacao=true
+
+ui.telaCheia=false
+ui.tempoFimSegundos=8
 ```
 
-## Como executar
-Requer JDK 17 ou superior.
+O arquivo `config.properties` deve permanecer na mesma pasta do `pom.xml` e não deve ser enviado ao GitHub.
 
-```
-./compilar.sh
-./executar.sh
-```
+### Coleções do Firestore
 
-Com Maven (roda os testes e gera o `.jar`): `mvn clean package` e depois `java -jar target/urna-cidada.jar`.
-Rode sempre na pasta do `config.properties`.
+O sistema utiliza as seguintes coleções:
 
-## Configuração
-1. Copie `config.properties` para `config.properties` (ele não vai para o GitHub).
-2. Troque `mesario.senha` (a padrão é `1234`).
-3. Para usar o Firebase, preencha `firebase.projectId` e `firebase.apiKey`. Sem isso, tudo fica só no arquivo
-   `dados-urna.csv`.
+- **votos:** armazenamento dos registros de votação, incluindo cargo, número, tipo e momento do voto.
+- **questionarios:** armazenamento das respostas dos questionários aplicados durante a oficina.
 
-### Firebase
-1. No console do Firebase, crie um projeto e um banco Firestore.
-2. Copie o ID do projeto e a chave de API da Web (Configurações do projeto).
-3. Em Firestore > Regras, para a demonstração:
+### Regras de acesso
 
-```
+Para uma demonstração educativa, as regras podem permitir operações de leitura e criação:
+
+```javascript
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /votos/{id}          { allow create, read: if true; }
-    match /questionarios/{id}  { allow create, read: if true; }
+    match /votos/{id} {
+      allow create, read: if true;
+    }
+
+    match /questionarios/{id} {
+      allow create, read: if true;
+    }
   }
 }
 ```
 
-Essas regras são públicas: use só na oficina, com dados fictícios, e restrinja ou apague o projeto depois.
+**Atenção:** essas regras permitem acesso público aos dados e não são adequadas para produção. Utilize somente com dados fictícios e em ambiente controlado. Após a oficina, restrinja ou remova as permissões públicas.
 
-## Atalhos
-0 a 9 digitam | Enter confirma | Backspace corrige | B branco | F2 libera voto (mesário) | F11 tela cheia
+## 7. Armazenamento Offline
+
+A aplicação foi preparada para continuar funcionando mesmo quando não houver conexão com a internet.
+
+Os registros são armazenados localmente em `dados-urna.csv`. Quando a conexão é restabelecida, o sistema tenta enviar os registros pendentes ao Firestore, evitando duplicações.
+
+Dessa maneira, a votação pode continuar durante eventuais interrupções de conexão.
+
+## 8. Como Executar
+
+**Requisitos:**
+- JDK 17 ou superior.
+- Maven.
+- IntelliJ IDEA ou outra IDE compatível com Java.
+
+### Pelo IntelliJ IDEA
+
+1. Abra o projeto no IntelliJ.
+2. Confira o arquivo `config.properties`.
+3. Localize a classe `Main.java`.
+4. Execute o método `main()`.
+
+### Pelo Maven
+
+Para compilar o projeto e executar os testes:
+
+```bash
+mvn clean package
+```
+
+Para executar o arquivo JAR gerado:
+
+```bash
+java -jar target/urna-cidada.jar
+```
+
+Também é possível utilizar os scripts:
+
+```bash
+./compilar.sh
+./executar.sh
+```
+
+Execute sempre na pasta principal do projeto, onde está localizado o `config.properties`.
+
+## 9. Atalhos do Sistema
+
+| Tecla | Função |
+|---|---|
+| 0 a 9 | Digitar número do candidato |
+| Enter | Confirmar |
+| Backspace | Corrigir |
+| B | Votar em branco |
+| F2 | Liberar votação (mesário) |
+| F11 | Alternar tela cheia |
+
+## 10. Documentação Complementar
+
+Para conhecer melhor o funcionamento e a organização do projeto, consulte:
+
+- `docs/guia-de-estudo.md` — material de apoio para compreender o funcionamento do sistema.
+- `docs/modelagem.md` — diagramas e modelo de dados utilizados no desenvolvimento.
+
+---
+
+**Urna Cidadã — Educação, tecnologia e cidadania.**
+
+Projeto acadêmico desenvolvido para a oficina de extensão da disciplina de Programação Orientada a Objetos — UNIJORGE.
