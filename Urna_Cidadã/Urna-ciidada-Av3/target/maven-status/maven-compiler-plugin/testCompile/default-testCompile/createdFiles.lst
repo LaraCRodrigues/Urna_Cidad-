@@ -1,0 +1,5 @@
+br\unijorge\urna\persistencia\ArmazenamentoTest.class
+br\unijorge\urna\persistencia\ArmazenamentoTest$FirebaseFalso.class
+br\unijorge\urna\persistencia\FirebaseTest.class
+br\unijorge\urna\service\QuestionarioServiceTest.class
+br\unijorge\urna\service\UrnaServiceTest.class
