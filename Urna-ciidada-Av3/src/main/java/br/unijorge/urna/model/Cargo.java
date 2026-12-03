@@ -1,6 +1,5 @@
 package br.unijorge.urna.model;
 
-/** Cargos disputados. Cada cargo define o título exibido e a quantidade de dígitos do número. */
 public enum Cargo {
     PROPORCIONAL("VEREADOR", 5),
     MAJORITARIO("PREFEITO", 2);
