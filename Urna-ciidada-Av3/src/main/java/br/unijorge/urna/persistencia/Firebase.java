@@ -11,7 +11,7 @@ import java.util.regex.*;
 
 /**
  * Acesso ao Cloud Firestore pela API REST (HTTP), sem bibliotecas externas.
- * Todos os campos são texto ("stringValue"), o que deixa o envio e a leitura bem simples.
+
  */
 public class Firebase {
     private static final Duration TIMEOUT = Duration.ofSeconds(4);
